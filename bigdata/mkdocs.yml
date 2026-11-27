@@ -1,0 +1,46 @@
+site_name: Guía examen final Big Data · Variante temperatura
+site_description: Guía paso a paso del examen final práctico de Big Data (UPeU Juliaca) sobre el proyecto CriptoAnalytics.
+site_author: Renzo Juli Machaca
+# Cambia TU_USUARIO por tu usuario de GitHub
+site_url: https://TU_USUARIO.github.io/guia-examen-bigdata/
+repo_url: https://github.com/TU_USUARIO/guia-examen-bigdata
+repo_name: guia-examen-bigdata
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle: { icon: material/weather-night, name: Modo oscuro }
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle: { icon: material/weather-sunny, name: Modo claro }
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist: { custom_checkbox: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Inicio: index.md
+  - "P1 · Ingesta (5 ptos)": p1-ingesta.md
+  - "P2 · Historial y modelo (6 ptos)": p2-historial-modelo.md
+  - "P3 · Streaming (4 ptos)": p3-streaming.md
+  - "P4 · Grafana (5 ptos)": p4-grafana.md
+  - Diagnóstico y defensa: diagnostico.md
