@@ -1,0 +1,1128 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía paso a paso del examen final práctico de Big Data (UPeU Juliaca) sobre el proyecto CriptoAnalytics.">
+      
+      
+        <meta name="author" content="Renzo Juli Machaca">
+      
+      
+        <link rel="canonical" href="https://vbzroieglz.github.io/bigdata/p2-historial-modelo/">
+      
+      
+        <link rel="prev" href="../p1-ingesta/">
+      
+      
+        <link rel="next" href="../p3-streaming/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>P2 · Historial y modelo (6 ptos) - Guía examen final Big Data · Variante temperatura</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#p2-historial-y-modelo-6-ptos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Guía examen final Big Data · Variante temperatura" class="md-header__button md-logo" aria-label="Guía examen final Big Data · Variante temperatura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guía examen final Big Data · Variante temperatura
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P2 · Historial y modelo (6 ptos)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/vbzroieglz/bigdata" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    vbzroieglz/bigdata
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Guía examen final Big Data · Variante temperatura" class="md-nav__button md-logo" aria-label="Guía examen final Big Data · Variante temperatura" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guía examen final Big Data · Variante temperatura
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/vbzroieglz/bigdata" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    vbzroieglz/bigdata
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../p0-maquina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0 · Máquina desde cero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../p1-ingesta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Ingesta (5 ptos)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Historial y modelo (6 ptos)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Historial y modelo (6 ptos)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-notebook-y-sparksession" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 4 · Notebook y SparkSession
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-5-historial-en-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 5 · Historial en Parquet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-6-dataset-supervisado-con-lead-y-division-8020" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 6 · Dataset supervisado con lead y división 80/20
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-7-baseline-linearregression-y-guardar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 7 · Baseline, LinearRegression y guardar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 7 · Baseline, LinearRegression y guardar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultado-de-mi-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado de mi práctica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../p3-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Streaming (4 ptos)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../p4-grafana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Grafana (5 ptos)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnóstico y defensa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paso-4-notebook-y-sparksession" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 4 · Notebook y SparkSession
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-5-historial-en-parquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 5 · Historial en Parquet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-6-dataset-supervisado-con-lead-y-division-8020" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 6 · Dataset supervisado con lead y división 80/20
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paso-7-baseline-linearregression-y-guardar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paso 7 · Baseline, LinearRegression y guardar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Paso 7 · Baseline, LinearRegression y guardar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultado-de-mi-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado de mi práctica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="p2-historial-y-modelo-6-ptos">P2 · Historial y modelo (6 ptos)<a class="headerlink" href="#p2-historial-y-modelo-6-ptos" title="Permanent link">&para;</a></h1>
+<p><strong>Guías:</strong> S03 (escribir y leer Parquet) y S10, pasos 3.3 a 3.6.</p>
+<table>
+<thead>
+<tr>
+<th>Ítem</th>
+<th>Puntos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historial en Parquet</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Dataset supervisado y división</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Modelo y baseline</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Empieza P2 solo cuando ya tengas lecturas llegando</p>
+<p>El historial son los ~10 minutos (mínimo 5) que se acumulan mientras avanzas. <strong>Mueve el slider del DHT22 cada 30–60 s</strong> durante todo ese tiempo.</p>
+</div>
+<p><strong>Cómo mover el slider (ejemplo de 5 minutos):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Minuto</th>
+<th>Slider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00</td>
+<td>35 °C</td>
+</tr>
+<tr>
+<td>~0:45</td>
+<td>15 °C</td>
+</tr>
+<tr>
+<td>~1:30</td>
+<td>30 °C</td>
+</tr>
+<tr>
+<td>~2:15</td>
+<td>10 °C</td>
+</tr>
+<tr>
+<td>~3:00</td>
+<td>25 °C</td>
+</tr>
+<tr>
+<td>~3:45</td>
+<td>40 °C</td>
+</tr>
+<tr>
+<td>~4:30</td>
+<td>20 °C</td>
+</tr>
+</tbody>
+</table>
+<p>Entre un cambio y otro <strong>no toques nada</strong>. Así el modelo ve un sensor que a veces se queda quieto y a veces salta. Después de cada cambio, revisa en el monitor serie que <code>"temperatura":</code> muestre el valor nuevo (tarda ~2 s: el DHT22 se actualiza cada 2 s).</p>
+<hr />
+<h2 id="paso-4-notebook-y-sparksession">Paso 4 · Notebook y SparkSession<a class="headerlink" href="#paso-4-notebook-y-sparksession" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> encender Spark <strong>con el conector de Kafka</strong>.</p>
+<p><strong>Dónde mirar:</strong> S10, 3.1.1.</p>
+<p><strong>Qué adaptar:</strong> el conector. El de la guía (<code>_2.13:4.2.0</code>) no funciona en mi proyecto.</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p>En Jupyter → carpeta <code>work</code> → <strong>File → New → Notebook</strong> → <code>examen_renzojuli.ipynb</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">functions</span> <span class="k">as</span> <span class="n">F</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.window</span><span class="w"> </span><span class="kn">import</span> <span class="n">Window</span>
+
+<span class="n">spark</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span>
+    <span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s2">"examen-renzojuli"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">master</span><span class="p">(</span><span class="s2">"local[*]"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">"spark.jars.packages"</span><span class="p">,</span> <span class="s2">"org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">"spark.sql.shuffle.partitions"</span><span class="p">,</span> <span class="s2">"8"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span><span class="o">.</span><span class="n">setLogLevel</span><span class="p">(</span><span class="s2">"WARN"</span><span class="p">)</span>
+<span class="n">spark</span>
+</code></pre></div>
+<p><strong>Esperado:</strong> "SparkSession - in-memory", <strong>Version v3.5.0</strong>.</p>
+</details>
+<div class="admonition danger">
+<p class="admonition-title">Error frecuente (me pasó en la práctica)</p>
+<p>Si corriste la celda con el conector equivocado, corregir la línea <strong>no basta</strong>: <code>getOrCreate()</code> devuelve el Spark viejo. Haz <strong>Kernel → Restart Kernel</strong> (ícono ↻) y vuelve a correrla. A la izquierda debe decir <strong><code>[1]</code></strong>.</p>
+</div>
+<hr />
+<h2 id="paso-5-historial-en-parquet">Paso 5 · Historial en Parquet<a class="headerlink" href="#paso-5-historial-en-parquet" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> leer <strong>todo</strong> el topic una sola vez, convertir el JSON en columnas, guardarlo en Parquet y mostrar el conteo.</p>
+<p><strong>Dónde mirar:</strong> S10 3.7.2 (esquema y <code>from_json</code>) y S03 3.10–3.11 (Parquet).</p>
+<p><strong>Qué adaptar:</strong> la guía usa <code>readStream</code> (en vivo). Aquí va <strong><code>read</code></strong> (batch) con <code>startingOffsets = earliest</code> y <code>endingOffsets = latest</code>. El esquema lleva solo los 5 campos del contrato.</p>
+<details class="success">
+<summary>Respuesta</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">StructType</span><span class="p">,</span> <span class="n">StringType</span><span class="p">,</span> <span class="n">DoubleType</span><span class="p">,</span> <span class="n">LongType</span>
+
+<span class="c1"># 1) Esquema: los 5 campos del contrato</span>
+<span class="n">esquema</span> <span class="o">=</span> <span class="p">(</span><span class="n">StructType</span><span class="p">()</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"tipoEvento"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">())</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"sensorId"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">())</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"temperatura"</span><span class="p">,</span> <span class="n">DoubleType</span><span class="p">())</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"origen"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">())</span>
+    <span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">,</span> <span class="n">LongType</span><span class="p">()))</span>
+
+<span class="c1"># 2) Leer TODO el topic, una sola vez (batch)</span>
+<span class="n">crudo</span> <span class="o">=</span> <span class="p">(</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"kafka"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"kafka.bootstrap.servers"</span><span class="p">,</span> <span class="s2">"kafka:9092"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"subscribe"</span><span class="p">,</span> <span class="s2">"renzojuli-temperatura-eventos"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"startingOffsets"</span><span class="p">,</span> <span class="s2">"earliest"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"endingOffsets"</span><span class="p">,</span> <span class="s2">"latest"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">())</span>
+
+<span class="c1"># 3) JSON -&gt; columnas, solo lecturas válidas de mi sensor</span>
+<span class="n">lecturas</span> <span class="o">=</span> <span class="p">(</span><span class="n">crudo</span>
+    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"offset"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="s2">"string"</span><span class="p">),</span> <span class="n">esquema</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"e"</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"offset"</span><span class="p">,</span> <span class="s2">"e.*"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"sensorId"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"esp32-renzojuli"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"temperatura"</span><span class="p">)</span><span class="o">.</span><span class="n">isNotNull</span><span class="p">())</span>
+    <span class="o">.</span><span class="n">cache</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lecturas leídas de Kafka:"</span><span class="p">,</span> <span class="n">lecturas</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+
+<span class="c1"># 4) Guardar en Parquet y volver a leer para contar</span>
+<span class="n">RUTA_HIST</span> <span class="o">=</span> <span class="s2">"/home/jovyan/work/artifacts/renzojuli_examen/historial"</span>
+<span class="n">lecturas</span><span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="s2">"overwrite"</span><span class="p">)</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">RUTA_HIST</span><span class="p">)</span>
+
+<span class="n">historial</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">RUTA_HIST</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lecturas en el Parquet:"</span><span class="p">,</span> <span class="n">historial</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+<span class="n">historial</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>esquema</code></td>
+<td>Qué campos trae el JSON y de qué tipo</td>
+</tr>
+<tr>
+<td><code>spark.read</code> + <code>earliest</code>/<code>latest</code></td>
+<td>Lee desde el primer hasta el último mensaje que hay <strong>ahora</strong></td>
+</tr>
+<tr>
+<td><code>from_json(value.cast("string"))</code></td>
+<td>Kafka guarda bytes en <code>value</code>: bytes → texto → columnas</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>Se guarda para desempatar el orden si dos lecturas tienen el mismo segundo</td>
+</tr>
+<tr>
+<td><code>.cache()</code></td>
+<td>"Congela" la foto del topic: Kafka sigue recibiendo y así los conteos no cambian</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Esperado:</strong> los <strong>dos conteos iguales</strong> (por ejemplo, 600 y 600).</p>
+<p><strong>Cómo recordarlo:</strong> esquema → leer → convertir → guardar → contar.</p>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Si sale 0 lecturas</p>
+<p>Corre <code>print(crudo.count())</code>. Si da 0, <strong>Kafka está vacío</strong>: revisa el puente (¿<code>forwarded</code>?) y Wokwi (¿<code>Publicado:</code>?). Si da más de 0, el problema está en el filtro: revisa el <code>sensorId</code> y el JSON.</p>
+</div>
+<hr />
+<h2 id="paso-6-dataset-supervisado-con-lead-y-division-8020">Paso 6 · Dataset supervisado con <code>lead</code> y división 80/20<a class="headerlink" href="#paso-6-dataset-supervisado-con-lead-y-division-8020" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> <code>label</code> = temperatura <strong>siguiente</strong>, en orden cronológico; 80 % más antiguo para train y 20 % más reciente para test, <strong>por posición y no al azar</strong>.</p>
+<p><strong>Dónde mirar:</strong> S10, 3.3.1 y 3.3.2.</p>
+<p><strong>Qué adaptar:</strong> <code>"CE"</code> → <code>"temperatura"</code>, <code>"DateTime"</code> → <code>"timestamp"</code> (+ <code>"offset"</code>), <code>df_gold</code> → <code>historial</code>.</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p><strong>Celda A: <code>lead</code></strong>
+<div class="highlight"><pre><span></span><code><span class="n">orden</span> <span class="o">=</span> <span class="n">Window</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">,</span> <span class="s2">"offset"</span><span class="p">)</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="p">(</span><span class="n">historial</span>
+    <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">lead</span><span class="p">(</span><span class="s2">"temperatura"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="n">orden</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">,</span> <span class="s2">"offset"</span><span class="p">,</span> <span class="s2">"temperatura"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">na</span><span class="o">.</span><span class="n">drop</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Filas del historial:"</span><span class="p">,</span> <span class="n">historial</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Filas del dataset supervisado:"</span><span class="p">,</span> <span class="n">dataset</span><span class="o">.</span><span class="n">count</span><span class="p">())</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div></p>
+<p><strong>Celda B: división cronológica</strong>
+<div class="highlight"><pre><span></span><code><span class="n">numerado</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"numeroFila"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">row_number</span><span class="p">()</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="n">orden</span><span class="p">))</span>
+<span class="n">total_filas</span> <span class="o">=</span> <span class="n">numerado</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<span class="n">corte</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">total_filas</span> <span class="o">*</span> <span class="mf">0.80</span><span class="p">)</span>
+
+<span class="n">train</span> <span class="o">=</span> <span class="n">numerado</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"numeroFila"</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">corte</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"numeroFila"</span><span class="p">)</span>
+<span class="n">test</span>  <span class="o">=</span> <span class="n">numerado</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"numeroFila"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">corte</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"numeroFila"</span><span class="p">)</span>
+
+<span class="n">max_train</span> <span class="o">=</span> <span class="n">train</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">))</span><span class="o">.</span><span class="n">first</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">min_test</span>  <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">))</span><span class="o">.</span><span class="n">first</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">max_train</span> <span class="o">&gt;=</span> <span class="n">min_test</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"La division no respeta el orden cronologico."</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Entrenamiento: </span><span class="si">{</span><span class="n">train</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prueba: </span><span class="si">{</span><span class="n">test</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2"> filas"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Variacion en test (desv. estandar):"</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">stddev</span><span class="p">(</span><span class="s2">"label"</span><span class="p">))</span><span class="o">.</span><span class="n">first</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div></p>
+<table>
+<thead>
+<tr>
+<th>Línea</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F.lead("temperatura", 1)</code></td>
+<td>En cada fila trae la temperatura de <strong>la siguiente</strong>: eso es lo que se predice</td>
+</tr>
+<tr>
+<td><code>.na.drop()</code></td>
+<td>La última fila no tiene siguiente: se descarta (el dataset queda con <strong>una fila menos</strong>)</td>
+</tr>
+<tr>
+<td><code>row_number()</code> + <code>corte</code></td>
+<td>Numera en orden de tiempo y corta en el 80 %</td>
+</tr>
+<tr>
+<td><code>if max_train &gt;= min_test</code></td>
+<td>Comprueba que ninguna fila de test sea anterior a train</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition danger">
+<p class="admonition-title">Si <code>Variacion en test</code> sale 0.0</p>
+<p>No moviste el slider en el último 20 % del tiempo. El baseline acierta siempre, R² sale <code>NaN</code> y la comparación no demuestra nada. Mueve el slider unos minutos más y repite desde el Paso 5.</p>
+</div>
+<hr />
+<h2 id="paso-7-baseline-linearregression-y-guardar">Paso 7 · Baseline, LinearRegression y guardar<a class="headerlink" href="#paso-7-baseline-linearregression-y-guardar" title="Permanent link">&para;</a></h2>
+<p><strong>Objetivo:</strong> medir <strong>primero</strong> la persistencia, entrenar LinearRegression, comparar el RMSE y guardar el modelo.</p>
+<p><strong>Dónde mirar:</strong> S10, 3.4.1, 3.4.2, 3.5.1 y 3.6.1.</p>
+<p><strong>Qué adaptar:</strong> baseline <code>F.col("CE")</code> → <code>F.col("temperatura")</code>; <code>VARIABLES_8</code> → <code>["temperatura"]</code>.</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p><strong>Celda A: baseline de persistencia</strong>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegressionEvaluator</span>
+
+<span class="n">evaluador_rmse</span> <span class="o">=</span> <span class="n">RegressionEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">"rmse"</span><span class="p">)</span>
+<span class="n">evaluador_mae</span>  <span class="o">=</span> <span class="n">RegressionEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">"mae"</span><span class="p">)</span>
+<span class="n">evaluador_r2</span>   <span class="o">=</span> <span class="n">RegressionEvaluator</span><span class="p">(</span><span class="n">labelCol</span><span class="o">=</span><span class="s2">"label"</span><span class="p">,</span> <span class="n">predictionCol</span><span class="o">=</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">metricName</span><span class="o">=</span><span class="s2">"r2"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluar</span><span class="p">(</span><span class="n">predicciones</span><span class="p">,</span> <span class="n">nombre</span><span class="p">):</span>
+    <span class="n">resultado</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"Modelo"</span><span class="p">:</span> <span class="n">nombre</span><span class="p">,</span>
+        <span class="s2">"RMSE"</span><span class="p">:</span> <span class="n">evaluador_rmse</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predicciones</span><span class="p">),</span>
+        <span class="s2">"MAE"</span><span class="p">:</span>  <span class="n">evaluador_mae</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predicciones</span><span class="p">),</span>
+        <span class="s2">"R2"</span><span class="p">:</span>   <span class="n">evaluador_r2</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">predicciones</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">: RMSE=</span><span class="si">{</span><span class="n">resultado</span><span class="p">[</span><span class="s1">'RMSE'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  MAE=</span><span class="si">{</span><span class="n">resultado</span><span class="p">[</span><span class="s1">'MAE'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  R2=</span><span class="si">{</span><span class="n">resultado</span><span class="p">[</span><span class="s1">'R2'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">resultado</span>
+
+<span class="n">test_persistencia</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"temperatura"</span><span class="p">))</span>
+<span class="n">resultado_persistencia</span> <span class="o">=</span> <span class="n">evaluar</span><span class="p">(</span><span class="n">test_persistencia</span><span class="p">,</span> <span class="s2">"Persistencia"</span><span class="p">)</span>
+</code></pre></div></p>
+<p><strong>Celda B: LinearRegression como Pipeline y comparación</strong>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.feature</span><span class="w"> </span><span class="kn">import</span> <span class="n">VectorAssembler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.regression</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">stages</span><span class="o">=</span><span class="p">[</span>
+    <span class="n">VectorAssembler</span><span class="p">(</span><span class="n">inputCols</span><span class="o">=</span><span class="p">[</span><span class="s2">"temperatura"</span><span class="p">],</span> <span class="n">outputCol</span><span class="o">=</span><span class="s2">"features"</span><span class="p">),</span>
+    <span class="n">LinearRegression</span><span class="p">(</span><span class="n">featuresCol</span><span class="o">=</span><span class="s2">"features"</span><span class="p">,</span> <span class="n">labelCol</span><span class="o">=</span><span class="s2">"label"</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="n">modelo</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train</span><span class="p">)</span>
+
+<span class="n">predicciones_lr</span> <span class="o">=</span> <span class="n">modelo</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
+<span class="n">resultado_lr</span> <span class="o">=</span> <span class="n">evaluar</span><span class="p">(</span><span class="n">predicciones_lr</span><span class="p">,</span> <span class="s2">"LinearRegression"</span><span class="p">)</span>
+
+<span class="n">comparacion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">resultado_persistencia</span><span class="p">,</span> <span class="n">resultado_lr</span><span class="p">])</span>
+<span class="n">comparacion</span><span class="p">[</span><span class="s2">"MejoraRMSE_%"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">resultado_persistencia</span><span class="p">[</span><span class="s2">"RMSE"</span><span class="p">]</span> <span class="o">-</span> <span class="n">comparacion</span><span class="p">[</span><span class="s2">"RMSE"</span><span class="p">])</span> <span class="o">/</span> <span class="n">resultado_persistencia</span><span class="p">[</span><span class="s2">"RMSE"</span><span class="p">]</span>
+<span class="n">comparacion</span>
+</code></pre></div></p>
+<p><strong>Celda C: guardar y recargar</strong>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml</span><span class="w"> </span><span class="kn">import</span> <span class="n">PipelineModel</span>
+
+<span class="n">RUTA_MODELO</span> <span class="o">=</span> <span class="s2">"/home/jovyan/work/artifacts/renzojuli_examen/modelo_lr"</span>
+<span class="n">modelo</span><span class="o">.</span><span class="n">write</span><span class="p">()</span><span class="o">.</span><span class="n">overwrite</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">RUTA_MODELO</span><span class="p">)</span>
+
+<span class="n">modelo_cargado</span> <span class="o">=</span> <span class="n">PipelineModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">RUTA_MODELO</span><span class="p">)</span>
+<span class="n">modelo_cargado</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"temperatura"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">,</span> <span class="s2">"prediction"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Modelo guardado y recargado en:"</span><span class="p">,</span> <span class="n">RUTA_MODELO</span><span class="p">)</span>
+</code></pre></div></p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>withColumn("prediction", F.col("temperatura"))</code></td>
+<td><strong>Todo</strong> el baseline: predice el valor actual, no entrena nada</td>
+</tr>
+<tr>
+<td><code>VectorAssembler(["temperatura"])</code></td>
+<td>Spark ML exige un vector <code>features</code>, aunque sea una sola columna</td>
+</tr>
+<tr>
+<td><code>pipeline.fit(train)</code></td>
+<td>Entrena solo con train; se evalúa sobre test, que nunca vio</td>
+</tr>
+<tr>
+<td><code>MejoraRMSE_%</code></td>
+<td>Positivo = gana el modelo. Negativo = gana el baseline</td>
+</tr>
+<tr>
+<td>Guardar el <strong>Pipeline</strong></td>
+<td>El modelo guardado trae el <code>VectorAssembler</code> adentro y funciona directo en P3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cómo recordarlo:</strong> baseline primero → Pipeline → comparar → guardar.</p>
+</details>
+<h3 id="resultado-de-mi-practica">Resultado de mi práctica<a class="headerlink" href="#resultado-de-mi-practica" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>RMSE</th>
+<th>MAE</th>
+<th>R²</th>
+<th>Mejora RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistencia</td>
+<td>2.2878</td>
+<td>0.3870</td>
+<td>0.8043</td>
+<td>0.00 %</td>
+</tr>
+<tr>
+<td>LinearRegression</td>
+<td>2.6162</td>
+<td>1.1340</td>
+<td>0.7440</td>
+<td>−14.36 %</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition quote">
+<p class="admonition-title">Cómo defenderlo</p>
+<p>"El modelo <strong>no supera</strong> al baseline de persistencia. Con un sensor que cambia a saltos, el valor actual ya es la mejor predicción: la persistencia solo falla justo en los saltos (MAE bajo). LinearRegression aprendió un coeficiente de 0.62 que jala la predicción hacia el promedio, así que se equivoca un poco en todas las lecturas. Lo reporto tal cual, como en el caso M4 de S10: se califica que la comparación sea correcta y honesta, no que gane el modelo."</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../p1-ingesta/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: P1 · Ingesta (5 ptos)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                P1 · Ingesta (5 ptos)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../p3-streaming/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: P3 · Streaming (4 ptos)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                P3 · Streaming (4 ptos)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
