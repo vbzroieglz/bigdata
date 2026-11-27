@@ -2,7 +2,7 @@
 
 Guía de estudio paso a paso (Renzo Juli Machaca · UPeU Juliaca) del examen final práctico de Big Data sobre el proyecto CriptoAnalytics.
 
-Sitio: https://TU_USUARIO.github.io/guia-examen-bigdata/
+Sitio: https://vbzroieglz.github.io/bigdata/
 
 ## Verla en tu PC
 

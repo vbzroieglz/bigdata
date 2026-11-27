@@ -25,6 +25,7 @@ flowchart LR
 
 | Pregunta | Tramo del flujo | Puntos |
 |---|---|---|
+| [0 · Máquina desde cero](p0-maquina.md) | Docker → proyecto → servicios encendidos | — |
 | [P1 · Ingesta](p1-ingesta.md) | Wokwi → MQTT → puente → Kafka | 5 |
 | [P2 · Historial y modelo](p2-historial-modelo.md) | Kafka → Parquet → `lead` → baseline vs. LinearRegression | 6 |
 | [P3 · Streaming](p3-streaming.md) | Kafka en vivo → modelo → `foreachBatch` | 4 |
@@ -71,16 +72,20 @@ Todo vive en **un solo `compose.yml`** en la raíz del repo, con contenedores `c
     ```
     Regla: el número tiene que coincidir con la **Version** que muestra Spark.
 
-## 4. Antes de empezar (limpiar la práctica)
+## 4. Antes de empezar
 
-Para empezar desde cero, sin datos viejos de la práctica, abre CMD en la carpeta del repo:
+=== "Máquina del examen (solo Docker)"
 
-```bash
-docker compose up -d kafka kafka-ui pyspark-jupyter prometheus pushgateway grafana kafka-exporter
-docker exec -it criptobd-kafka /opt/kafka/bin/kafka-topics.sh --delete --topic renzojuli-temperatura-eventos --bootstrap-server kafka:9092
-```
+    Sigue **[0 · Máquina desde cero](p0-maquina.md)**: descargar el proyecto en ZIP, abrir CMD en la carpeta y encender los 7 servicios. La primera descarga puede tardar 10–20 min: **arráncala en el minuto 0**.
 
-Después borra la carpeta `notebooks\artifacts\renzojuli_examen`, con el historial, el modelo y el checkpoint viejos.
+=== "Mi PC (con datos de la práctica)"
+
+    Borra el topic viejo y los resultados para empezar limpio:
+    ```bash
+    docker compose up -d kafka kafka-ui pyspark-jupyter prometheus pushgateway grafana kafka-exporter
+    docker exec -it criptobd-kafka /opt/kafka/bin/kafka-topics.sh --delete --topic renzojuli-temperatura-eventos --bootstrap-server kafka:9092
+    ```
+    Después borra la carpeta `notebooks\artifacts\renzojuli_examen`.
 
 !!! tip "PC liviana"
     Cierra pestañas y programas pesados. En la práctica Wokwi corrió al 32–43 % de velocidad y publicaba más lento de lo esperado.
@@ -89,9 +94,10 @@ Después borra la carpeta `notebooks\artifacts\renzojuli_examen`, con el histori
 
 | Minutos | Qué |
 |---|---|
-| 0–10 | Levantar el stack, crear el topic, arrancar el puente |
-| 10–25 | Wokwi publicando. **Desde aquí corre el historial:** mover el slider cada 30–60 s |
-| 25–35 | Notebook: SparkSession; dejar armado el panel de Grafana |
+| 0–5 | Descargar el ZIP del proyecto y lanzar `docker compose up -d ...` ([página 0](p0-maquina.md)) |
+| 5–15 | Mientras descarga: Wokwi con el sketch y el diagrama listos (P1, Paso 3) |
+| 15–25 | Servicios arriba: crear el topic, arrancar el puente, ▶ Wokwi |
+| 25–35 | **Corre el historial:** mover el slider cada 30–60 s. Mientras tanto, notebook con SparkSession y panel de Grafana armado |
 | 35–60 | P2 con ≥ 5 min (ideal 10) de lecturas |
 | 60–80 | P3: arrancar el stream |
 | 80–100 | P4: Pushgateway, Prometheus, Grafana |

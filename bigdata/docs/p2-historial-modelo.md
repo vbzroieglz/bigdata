@@ -11,6 +11,20 @@
 !!! warning "Empieza P2 solo cuando ya tengas lecturas llegando"
     El historial son los ~10 minutos (mínimo 5) que se acumulan mientras avanzas. **Mueve el slider del DHT22 cada 30–60 s** durante todo ese tiempo.
 
+**Cómo mover el slider (ejemplo de 5 minutos):**
+
+| Minuto | Slider |
+|---|---|
+| 0:00 | 35 °C |
+| ~0:45 | 15 °C |
+| ~1:30 | 30 °C |
+| ~2:15 | 10 °C |
+| ~3:00 | 25 °C |
+| ~3:45 | 40 °C |
+| ~4:30 | 20 °C |
+
+Entre un cambio y otro **no toques nada**. Así el modelo ve un sensor que a veces se queda quieto y a veces salta. Después de cada cambio, revisa en el monitor serie que `"temperatura":` muestre el valor nuevo (tarda ~2 s: el DHT22 se actualiza cada 2 s).
+
 ---
 
 ## Paso 4 · Notebook y SparkSession

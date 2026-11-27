@@ -7,6 +7,19 @@
 | Circuito y sketch en Wokwi | 2 |
 | Puente en Python y topic de Kafka | 3 |
 
+## Conceptos en 1 minuto
+
+| Pieza | Analogía | En mi examen |
+|---|---|---|
+| **Contenedor de Docker** | Una cajita con un programa ya instalado | `criptobd-kafka`, `criptobd-pyspark-jupyter`... |
+| **Kafka** | Una bodega que guarda mensajes en orden | El servidor `kafka:9092` |
+| **Topic** | Un estante con nombre dentro de la bodega | `renzojuli-temperatura-eventos` |
+| **Partición** | Un carril dentro del estante; en un carril, el orden se respeta | 1 partición (un solo sensor) |
+| **Offset** | El número de posición de cada mensaje: 0, 1, 2... | Lo muestran el puente y Kafka UI |
+| **Key (llave)** | La etiqueta que decide a qué carril va el mensaje | `esp32-renzojuli` |
+| **MQTT** | Un "cartero" liviano que hablan los microcontroladores | `test.mosquitto.org` |
+| **Puente** | Recoge las cartas del buzón MQTT y las deja en Kafka | `bridge.py` |
+
 **Por qué hace falta un puente:** el ESP32 de Wokwi corre en internet y habla **MQTT**. Mi Kafka está encerrado en mi PC y habla otro protocolo. Por eso los dos se conectan **hacia afuera**, al mismo broker público, y el puente lleva los mensajes de ahí a Kafka.
 
 ---
@@ -39,6 +52,17 @@
 ---
 
 ## Paso 2 · El puente MQTT → Kafka
+
+Hay **dos formas** de correrlo. En una máquina limpia, la **Opción A** es la más fácil: no hay que editar el `compose.yml` ni crear archivos en Windows.
+
+| | Opción A · dentro de Jupyter (recomendada) | Opción B · servicio de Docker |
+|---|---|---|
+| Dónde corre | Una terminal de JupyterLab | Un contenedor nuevo `criptobd-bridge-temperatura` |
+| Qué editas | Un archivo `bridge.py` en Jupyter | `compose.yml` + 3 archivos nuevos con el Bloc de notas |
+| Ventaja | Rápido, sin tocar Docker | Sigue vivo aunque cierres Jupyter |
+| Riesgo | Si cierras esa terminal, el puente muere | Sangría del YAML y extensión `.txt` del Bloc de notas |
+
+### Opción A · dentro de Jupyter
 
 **Objetivo:** escuchar el topic MQTT y reenviar cada mensaje a Kafka, con `sensorId` como llave.
 
@@ -135,6 +159,69 @@
 
 !!! note "Por qué el puente no valida nada"
     Su único trabajo es transportar: reenvía el mensaje tal cual llegó (`raw`). La validación de esquema y rango se hace en un solo lugar, en Spark.
+
+### Opción B · como servicio de Docker (la que practiqué primero)
+
+??? success "Respuesta"
+    **1) Crear la carpeta y 3 archivos.** En la raíz del proyecto (al lado de `bridge\`), crea la carpeta **`bridge-temperatura`**. Adentro, con el **Bloc de notas**:
+
+    !!! warning "Trampa del Bloc de notas"
+        Al guardar, en **Tipo** elige **Todos los archivos (\*.\*)** y en **Codificación**, **UTF-8**. Si no, se guarda como `Dockerfile.txt` y Docker no lo encuentra.
+
+    **`bridge-temperatura\Dockerfile`**
+    ```dockerfile
+    FROM python:3.11-slim
+    ENV PYTHONUNBUFFERED=1
+    WORKDIR /app
+    COPY requirements.txt .
+    RUN pip install --no-cache-dir -r requirements.txt
+    COPY bridge_mqtt_kafka.py .
+    CMD ["python", "-u", "bridge_mqtt_kafka.py"]
+    ```
+
+    **`bridge-temperatura\requirements.txt`**
+    ```text
+    kafka-python==2.0.2
+    paho-mqtt==2.1.0
+    ```
+
+    **`bridge-temperatura\bridge_mqtt_kafka.py`**: el mismo código de la Opción A (S07 3.7 con los 2 cambios).
+
+    **2) Agregar el servicio al `compose.yml`.** Ábrelo con el Bloc de notas y pega este bloque **justo encima** de la línea `  bridge-binance:`:
+    ```yaml
+      bridge-temperatura:
+        build: ./bridge-temperatura
+        container_name: criptobd-bridge-temperatura
+        restart: unless-stopped
+        environment:
+          KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+          KAFKA_TOPIC_ATMOS: "renzojuli-temperatura-eventos"
+          MQTT_TOPIC: "lambda26/renzojuli/temperatura/lecturas"
+        depends_on:
+          kafka:
+            condition: service_healthy
+
+    ```
+
+    !!! warning "La sangría importa"
+        `bridge-temperatura:` empieza con **2 espacios**, igual que `bridge-binance:`. Usa espacios, no tabulaciones.
+
+    | Línea | Qué hace |
+    |---|---|
+    | `build: ./bridge-temperatura` | Arma la cajita con el Dockerfile de esa carpeta |
+    | `environment:` | Configura el puente desde afuera (sobrescribe los `os.getenv` del código) |
+    | `depends_on ... service_healthy` | No arranca hasta que Kafka esté sano |
+
+    **3) Encender y mirar los logs** (en CMD, en la carpeta del proyecto):
+    ```bash
+    docker compose up -d --build bridge-temperatura
+    docker logs -f criptobd-bridge-temperatura
+    ```
+    `--build` construye la cajita nueva. `logs -f` se queda mostrando en vivo; con **Ctrl + C** sales y el puente **sigue corriendo**.
+
+    **Esperado:** `"status": "connected"` y, cuando Wokwi publique, `"status": "forwarded"`.
+
+    Para ver solo las últimas líneas: `docker logs --tail 5 criptobd-bridge-temperatura`.
 
 ---
 
@@ -297,6 +384,20 @@ Sincronizando reloj por NTP....... listo
 MQTT conectado
 Publicado: {"tipoEvento":"sensor.lectura","sensorId":"esp32-renzojuli","temperatura":21.3,"origen":"wokwi","timestamp":1795752246207}
 ```
+
+**Si el monitor serie se queda trabado, ahí está el problema:**
+
+| Se queda en... | Significa | Qué hacer |
+|---|---|---|
+| No aparece el monitor serie | `diagram.json` con `TX0`/`RX0` | Cambiar a `TX`/`RX`, ⏹ y ▶ |
+| `Conectando a WiFi Wokwi-GUEST.....` sin fin | Red de Wokwi | ⏹ y ▶ otra vez |
+| `Sincronizando reloj por NTP.....` sin fin | No consigue la hora | Esperar un poco o reiniciar |
+| `Fallo MQTT, rc=-2` repetido | No llega al broker público | Revisar internet; reiniciar |
+| `Publicado: {...}` cada segundo | ✅ El ESP32 funciona | Mirar el puente |
+| `fatal error: DHT.h: No such file` | Falta una librería | Library Manager → agregarla |
+
+!!! info "La velocidad de Wokwi (⚡ 100 %, 43 %...)"
+    Al lado del cronómetro, Wokwi muestra a qué velocidad simula. Si baja del 100 %, publica menos de 1 lectura por segundo: cierra programas pesados y deja correr el historial más tiempo.
 
 !!! warning "Error frecuente: Wokwi se pausa"
     Si la pestaña no está visible, Wokwi pausa la simulación. Arrastra la pestaña fuera del navegador y deja la **ventana a un lado** mientras trabajas en Jupyter.

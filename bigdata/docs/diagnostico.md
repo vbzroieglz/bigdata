@@ -23,13 +23,21 @@ flowchart LR
 | Pushgateway | http://localhost:49091 → grupo `lambda26_renzojuli_ml` |
 | Prometheus | http://localhost:49090 → la métrica devuelve valor |
 
-## 2. Errores que me pasaron en la práctica
+## 2. Errores que me pasaron en la práctica (y los de una máquina nueva)
 
 | Síntoma | Causa | Arreglo |
 |---|---|---|
+| `error during connect` al usar `docker` | Docker Desktop apagado o arrancando | Abrirlo y esperar **Engine running** |
+| `docker compose up` tarda muchísimo | Primera descarga y construcción de imágenes | Normal en máquina limpia: lanzarlo en el minuto 0 |
+| `no configuration file provided` | CMD no está en la carpeta del proyecto | Abrir CMD desde la barra de direcciones de esa carpeta |
+| `port is already allocated` | Otro programa usa ese puerto | Cerrarlo o avisar al docente |
+| Jupyter pide token | Es normal | `criptoanalytics` |
+| `Dockerfile.txt` / Docker no encuentra el Dockerfile | El Bloc de notas agregó `.txt` | Guardar como **Todos los archivos (\*.\*)** |
+| Error de YAML al levantar el puente (Opción B) | Sangría mal en `compose.yml` | 2 espacios antes de `bridge-temperatura:`, sin tabulaciones |
 | El monitor serie de Wokwi no aparece | `diagram.json` con `TX0`/`RX0` | Cambiar a `TX`/`RX` y reiniciar la simulación |
 | El código de Wokwi sale como `#incluir` | Chrome está traduciendo la página | Ícono de traducir → No traducir nunca este sitio |
 | Dejan de llegar lecturas | Wokwi se pausó (pestaña oculta o la PC se suspendió) | Ventana aparte y visible; ▶ Start Simulation |
+| El puente no muestra `forwarded` | Topic MQTT distinto en el sketch y en el puente, o el puente se detuvo | Comparar letra por letra; reiniciar el puente |
 | `Failed to find data source: kafka` o error al leer Kafka | Conector `_2.13:4.2.0` de la guía | `_2.12:3.5.0` + **Restart Kernel** |
 | Corregí el conector y sigue igual | `getOrCreate()` devolvió el Spark viejo (la celda dice `[5]`, no `[1]`) | Restart Kernel |
 | `Lecturas leídas de Kafka: 0` | El topic está vacío | `crudo.count()`; revisar el puente y Wokwi |
